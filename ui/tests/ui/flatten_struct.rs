@@ -4,12 +4,12 @@
 use flat_enum::announce::announce;
 use flat_enum::{flat, into_flat};
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 pub struct NotEnum {
     pub x: u8,
 }
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 pub enum E {
     V(u8),
 }

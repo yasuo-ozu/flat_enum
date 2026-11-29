@@ -5,7 +5,7 @@ use flat_enum::announce::announce;
 use flat_enum::{flat, into_flat, IntoFlat};
 
 /// Announced, with docs on its variants.
-#[announce(crate = ::flat_enum::announce, docs = true)]
+#[announce(announce = ::flat_enum::announce, docs = true)]
 pub enum Inner {
     /// An `Inner` variant.
     I(u8),

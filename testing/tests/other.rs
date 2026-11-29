@@ -9,7 +9,7 @@ pub enum EnumA<Q> {
 }
 
 #[flat(EnumA<Q>)]
-#[announce(crate = ::flat_enum::announce, allow_std_prelude = true)]
+#[announce(announce = ::flat_enum::announce, allow_std_prelude = true)]
 pub enum EnumAFlat<Q> {}
 
 #[into_flat(EnumBFlat<Q>)]
@@ -21,5 +21,5 @@ pub enum EnumB<Q> {
 }
 
 #[flat(EnumB<Q>)]
-#[announce(crate = ::flat_enum::announce, allow_std_prelude = true)]
+#[announce(announce = ::flat_enum::announce, allow_std_prelude = true)]
 pub enum EnumBFlat<Q> {}

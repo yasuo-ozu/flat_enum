@@ -4,14 +4,14 @@
 use flat_enum::announce::announce;
 use flat_enum::{flat, into_flat, IntoFlat};
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 #[derive(Debug, PartialEq)]
 enum P1 {
     A(u8),
     B,
 }
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 #[derive(Debug, PartialEq)]
 pub(crate) enum P2 {
     C,

@@ -1,7 +1,6 @@
-use announce::helper::{Cont, Entry, Gather, Input};
+use announce::format::{Cont, Entry, Gather, Input};
 use proc_macro2::{Span, TokenStream};
 use syn::spanned::Spanned;
-use syn::visit_mut::{self, VisitMut};
 use syn::*;
 use template_quote::quote;
 
@@ -21,7 +20,8 @@ pub fn ident_to_path(ident: &Ident) -> Path {
 /// `#[into_flat]` announces (see [`announce_wrapped`]).
 ///
 /// The types of an enum announced with a `repeater` are written through it
-/// (announce's `type_leak`), so that they resolve in the calling crate.
+/// (announce's `Entry::item_resolved`), so that they resolve in the calling crate. They are plain
+/// trait projections, so [`Subst`](crate::subst::Subst) sees the generic parameters in them.
 pub fn enum_of(entry: &Entry) -> Result<ItemEnum> {
     let bad = |span: Span| {
         Error::new(
@@ -29,12 +29,7 @@ pub fn enum_of(entry: &Entry) -> Result<ItemEnum> {
             "flat_enum: #[flatten] field type must be an enum announced with #[announce]",
         )
     };
-    let mut item = entry.item()?;
-    if let Some(type_leak) = entry.type_leak()? {
-        type_leak.try_apply(&mut item)?;
-        Reparse.visit_item_mut(&mut item);
-    }
-    match item {
+    match entry.item_resolved()? {
         Item::Enum(e) => Ok(e),
         Item::Mod(ItemMod {
             content: Some((_, items)),
@@ -47,21 +42,6 @@ pub fn enum_of(entry: &Entry) -> Result<ItemEnum> {
     }
 }
 
-/// `TypeLeak` writes the types it replaces as opaque tokens. Parse them back, so that
-/// [`Subst`](crate::subst::Subst) can see the generic parameters in them.
-struct Reparse;
-
-impl VisitMut for Reparse {
-    fn visit_type_mut(&mut self, ty: &mut Type) {
-        if let Type::Verbatim(tokens) = ty {
-            if let Ok(parsed) = parse2::<Type>(tokens.clone()) {
-                *ty = parsed;
-            }
-        }
-        visit_mut::visit_type_mut(self, ty);
-    }
-}
-
 /// `#[announce(emit_item = false, ..)] <vis> mod E { enum E }`: the trampoline
 /// `E!` without emitting anything else. The module is never emitted; it only
 /// wraps the payload because announce does not run its type-context check on
@@ -71,7 +51,7 @@ impl VisitMut for Reparse {
 pub fn announce_wrapped(krate: &Path, meta: TokenStream, item: &ItemEnum) -> TokenStream {
     quote! {
         #[#krate::announce::announce(
-            crate = #krate::announce,
+            announce = #krate::announce,
             emit_item = false,
             docs = true,
             #meta
@@ -170,6 +150,19 @@ impl ParsedVariant {
             _ => None,
         }
     }
+}
+
+/// Reads `name =` of the REST that flat_enum writes itself (`decl = ..`, `krate = .., flat = ..`).
+pub fn expect_key(input: syn::parse::ParseStream, name: &str) -> Result<()> {
+    let key: Ident = input.parse()?;
+    if key != name {
+        return Err(Error::new(
+            key.span(),
+            format!("flat_enum: expected `{} = ..`", name),
+        ));
+    }
+    input.parse::<Token![=]>()?;
+    Ok(())
 }
 
 /// Pushes `error` onto the errors collected so far.

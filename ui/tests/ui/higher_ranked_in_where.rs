@@ -9,7 +9,7 @@ impl Tr for u8 {
     type A = u16;
 }
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 pub enum E<T>
 where
     for<'a> T: crate::Tr,

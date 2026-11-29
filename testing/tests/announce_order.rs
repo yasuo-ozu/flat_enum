@@ -3,13 +3,13 @@
 use flat_enum::announce::announce;
 use flat_enum::{flat, into_flat, IntoFlat};
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 #[derive(Debug, PartialEq)]
 pub enum InnerA {
     A(u8),
 }
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 #[derive(Debug, PartialEq)]
 pub enum InnerB {
     B(u8),
@@ -22,7 +22,7 @@ pub enum Below {
 }
 
 #[flat(Below)]
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 #[derive(Debug, PartialEq)]
 pub enum BelowFlat {}
 
@@ -32,7 +32,7 @@ pub enum Above {
     Inner(InnerB),
 }
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 #[flat(Above)]
 #[derive(Debug, PartialEq)]
 pub enum AboveFlat {}
