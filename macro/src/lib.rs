@@ -30,12 +30,12 @@ pub fn flat(attr: TokenStream, input: TokenStream) -> TokenStream {
 #[doc(hidden)]
 #[proc_macro]
 pub fn __flat_cb(input: TokenStream) -> TokenStream {
-    announce::helper::callback(input.into(), attr_flat::flat_cb).into()
+    announce::format::callback(input.into(), attr_flat::flat_cb).into()
 }
 
 /// announce callback of `#[into_flat]`.
 #[doc(hidden)]
 #[proc_macro]
 pub fn __into_flat_cb(input: TokenStream) -> TokenStream {
-    announce::helper::callback(input.into(), attr_into_flat::into_flat_cb).into()
+    announce::format::callback(input.into(), attr_into_flat::into_flat_cb).into()
 }

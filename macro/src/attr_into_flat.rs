@@ -1,9 +1,9 @@
 use crate::attr_flat::flattened_idents;
 use crate::util::{
-    announce_wrapped, bindings, enum_of, has_flatten, ident_to_path, nested, parse_variants,
-    parse_variants_recovering, push_error, strip_flatten, ParsedVariant,
+    announce_wrapped, bindings, enum_of, expect_key, has_flatten, ident_to_path, nested,
+    parse_variants, parse_variants_recovering, push_error, strip_flatten, ParsedVariant,
 };
-use announce::helper::{Cont, ContList, Input, KvArgs};
+use announce::format::{Cont, ContList, Input};
 use proc_macro2::TokenStream;
 use syn::parse::{Parse, ParseStream};
 use syn::spanned::Spanned;
@@ -24,6 +24,23 @@ impl Parse for MacroArg {
             None
         };
         Ok(MacroArg { flat_path, krate })
+    }
+}
+
+/// `krate = .., flat = F`: the REST of [`into_flat_cb`].
+struct CbRest {
+    krate: Path,
+    flat: Path,
+}
+
+impl Parse for CbRest {
+    fn parse(input: ParseStream) -> Result<Self> {
+        expect_key(input, "krate")?;
+        let krate = input.parse()?;
+        input.parse::<Token![,]>()?;
+        expect_key(input, "flat")?;
+        let flat = input.parse()?;
+        Ok(CbRest { krate, flat })
     }
 }
 
@@ -96,8 +113,10 @@ pub fn into_flat(arg: MacroArg, input: ItemEnum) -> Result<TokenStream> {
 /// `#[flat]`'s callback leaves the variants out silently). The `IntoFlat` impl is then a stub,
 /// so that the bound of `#[flat]`'s `Flat` impl holds.
 pub fn into_flat_cb(input: Input) -> Result<TokenStream> {
-    let mut rest: KvArgs = input.rest_as()?;
-    let (krate, flat_path): (Path, Path) = (rest.require("krate")?, rest.require("flat")?);
+    let CbRest {
+        krate,
+        flat: flat_path,
+    } = input.rest_as()?;
     let s_entry = input
         .entries_in_order()
         .next()

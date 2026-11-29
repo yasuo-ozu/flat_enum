@@ -3,14 +3,14 @@
 use flat_enum::announce::announce;
 use flat_enum::{flat, into_flat, IntoFlat};
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 #[derive(Debug, PartialEq)]
 pub enum Inner {
     I1(u8),
     I2,
 }
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 #[derive(Debug, PartialEq)]
 pub enum Gone {
     G1,

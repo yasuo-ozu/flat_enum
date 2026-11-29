@@ -4,7 +4,7 @@ use flat_enum::announce::announce;
 use flat_enum::{flat, into_flat, IntoFlat};
 use test_flat_enum_helper::Helper;
 
-#[announce(crate = ::flat_enum::announce, docs = true)]
+#[announce(announce = ::flat_enum::announce, docs = true)]
 #[derive(Helper, Debug, PartialEq)]
 pub enum Inner {
     /// A tuple variant.

@@ -14,7 +14,7 @@ impl Super for u8 {
 }
 impl Sub for u8 {}
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 pub enum E<T: crate::Sub> {
     V(T::Assoc),
 }

@@ -5,7 +5,7 @@
 ///
 /// ```
 /// # use flat_enum::{flat, into_flat};
-/// # #[flat_enum::announce::announce(crate = ::flat_enum::announce, allow_std_prelude = true)]
+/// # #[flat_enum::announce::announce(announce = ::flat_enum::announce, allow_std_prelude = true)]
 /// # pub enum Enum1<A> {
 /// #     E1(A),
 /// #     E2(),
@@ -39,7 +39,7 @@
 ///
 /// ```
 /// # use flat_enum::{flat, into_flat};
-/// # #[flat_enum::announce::announce(crate = ::flat_enum::announce)]
+/// # #[flat_enum::announce::announce(announce = ::flat_enum::announce)]
 /// # pub enum Enum1 {
 /// #     E1(u8),
 /// # }
@@ -49,7 +49,7 @@
 /// #     Enum1(Enum1),
 /// # }
 /// #[flat(Enum2)]
-/// #[flat_enum::announce::announce(crate = ::flat_enum::announce)]
+/// #[flat_enum::announce::announce(announce = ::flat_enum::announce)]
 /// pub enum Enum2Flat {}
 /// ```
 pub use flat_enum_macro::flat;
@@ -58,7 +58,7 @@ pub use flat_enum_macro::flat;
 ///
 /// ```
 /// # use flat_enum::{flat, into_flat};
-/// # #[flat_enum::announce::announce(crate = ::flat_enum::announce, allow_std_prelude = true)]
+/// # #[flat_enum::announce::announce(announce = ::flat_enum::announce, allow_std_prelude = true)]
 /// # pub enum Enum1<A> {
 /// #     E1(A),
 /// #     E2(),
@@ -96,7 +96,7 @@ pub use flat_enum_macro::into_flat;
 /// The [`announce`] crate, which announces the enums that `#[flatten]` takes:
 ///
 /// ```
-/// #[flat_enum::announce::announce(crate = ::flat_enum::announce)]
+/// #[flat_enum::announce::announce(announce = ::flat_enum::announce)]
 /// pub enum Inner {
 ///     A(u8),
 ///     B,
@@ -107,8 +107,9 @@ pub use flat_enum_macro::into_flat;
 /// types in its fields have to resolve in the calling crate, which announce checks where the enum is
 /// defined: write `crate::..` and `::krate::..` paths, add `allow_std_prelude = true` for `String`,
 /// `Vec<..>` and the like, or give announce a `repeater` for the types of the defining crate
-/// (`#[announce(repeater = crate::Repeater)]`). The traits in the bounds of the generic
-/// parameters are absolute paths as well (`T: crate::Tr`, `F: ::core::ops::Fn(u8)`).
+/// (`announce::define_repeater!(crate::__repeater)` and `#[announce(repeater = crate::__repeater)]`).
+/// The traits in the bounds of the generic parameters are absolute paths as well
+/// (`T: crate::Tr`, `F: ::core::ops::Fn(u8)`).
 ///
 /// `T::Assoc` in a field becomes `P::Assoc` when the argument for `T` is a generic parameter
 /// `P` of the flat enum, and `<Arg as Bound>::Assoc` for another argument `Arg` when `T` has
@@ -151,7 +152,7 @@ pub mod __private {
 pub mod testing {
     macro_rules! emit_enum6 {
         () => {
-            #[$crate::announce::announce(crate = $crate::announce)]
+            #[$crate::announce::announce(announce = $crate::announce)]
             pub enum Enum6<'a, A, const N: usize> {
                 E8(&'a [A; N]),
             }

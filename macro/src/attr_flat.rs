@@ -1,6 +1,6 @@
 use crate::subst::Subst;
-use crate::util::{enum_of, ident_to_path, nested, parse_variants, ParsedVariant};
-use announce::helper::{Cont, ContList, Entry, Input, KvArgs};
+use crate::util::{enum_of, expect_key, ident_to_path, nested, parse_variants, ParsedVariant};
+use announce::format::{Cont, ContList, Entry, Input};
 use proc_macro2::TokenStream;
 use syn::parse::{Parse, ParseStream};
 use syn::punctuated::Punctuated;
@@ -53,6 +53,16 @@ impl Parse for Decl {
             ident,
             generics,
         })
+    }
+}
+
+/// `decl = <F's declaration head>`: the REST of [`flat_cb`].
+struct DeclRest(Decl);
+
+impl Parse for DeclRest {
+    fn parse(input: ParseStream) -> Result<Self> {
+        expect_key(input, "decl")?;
+        input.parse().map(DeclRest)
     }
 }
 
@@ -117,8 +127,7 @@ pub fn flattened_idents(entry: &Entry) -> Result<Vec<Ident>> {
 /// enums' definitions (one more round) and emits the flat enum. A nested type that is not an
 /// announced enum is reported by `#[into_flat]`'s callback; here its variants are left out.
 pub fn flat_cb(input: Input) -> Result<TokenStream> {
-    let mut rest: KvArgs = input.rest_as()?;
-    let decl: Decl = parse2(rest.tokens("decl").unwrap_or_default())?;
+    let DeclRest(decl) = input.rest_as()?;
     let s_entry = input
         .entries_in_order()
         .next()

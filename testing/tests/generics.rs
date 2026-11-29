@@ -3,7 +3,7 @@
 use flat_enum::announce::announce;
 use flat_enum::{flat, into_flat, IntoFlat};
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 pub enum Inner<T, const N: usize> {
     V([T; N]),
 }
@@ -31,7 +31,7 @@ mod m {
     pub struct L;
 }
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 pub enum Plain<T> {
     P(T),
 }

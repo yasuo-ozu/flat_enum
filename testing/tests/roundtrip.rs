@@ -1,13 +1,13 @@
 use flat_enum::announce::announce;
 use flat_enum::{flat, into_flat, IntoFlat};
-#[announce(crate = ::flat_enum::announce, allow_std_prelude = true)]
+#[announce(announce = ::flat_enum::announce, allow_std_prelude = true)]
 #[derive(Debug, PartialEq)]
 pub enum Enum1<A> {
     E1(A),
     E2(),
     E3(String),
 }
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 #[derive(Debug, PartialEq)]
 pub enum Enum2<B> {
     E4(B),
@@ -24,7 +24,7 @@ pub enum Enum3<A, B> {
     E7(u8, u8),
 }
 #[flat(Enum3<A, B>)]
-#[announce(crate = ::flat_enum::announce, allow_std_prelude = true)]
+#[announce(announce = ::flat_enum::announce, allow_std_prelude = true)]
 #[derive(Debug, PartialEq)]
 pub enum Enum3Flat<A, B> {}
 #[test]

@@ -10,7 +10,7 @@ impl A for u8 {
 }
 impl B for u8 {}
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 pub enum E<T: crate::A + crate::B> {
     V(T::X),
 }

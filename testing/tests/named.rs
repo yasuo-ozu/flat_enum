@@ -3,7 +3,7 @@
 use flat_enum::announce::announce;
 use flat_enum::{flat, into_flat, IntoFlat};
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 #[derive(Debug, PartialEq)]
 pub enum N1<A> {
     X { a: A, b: u8 },

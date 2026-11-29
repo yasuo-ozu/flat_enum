@@ -1,7 +1,7 @@
 use flat_enum::announce::announce;
 use flat_enum::{flat, into_flat, testing::Enum6};
 
-#[announce(crate = ::flat_enum::announce, allow_std_prelude = true)]
+#[announce(announce = ::flat_enum::announce, allow_std_prelude = true)]
 pub enum Enum1<A> {
     E1(A),
     E2(),
@@ -9,7 +9,7 @@ pub enum Enum1<A> {
 }
 
 #[allow(unused)]
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 pub enum Enum2<B> {
     E4(B),
     E5(),
@@ -26,7 +26,7 @@ pub enum Enum3<A, B> {
 }
 
 #[flat(Enum3<A, B>)]
-#[announce(crate = ::flat_enum::announce, allow_std_prelude = true)]
+#[announce(announce = ::flat_enum::announce, allow_std_prelude = true)]
 pub enum Enum3Flat<A, B> {}
 
 #[test]
@@ -34,7 +34,7 @@ fn test_enum3() {}
 
 mod m1 {
     use flat_enum::announce::announce;
-    #[announce(crate = ::flat_enum::announce)]
+    #[announce(announce = ::flat_enum::announce)]
     pub enum Enum4<'a, A, const N: usize> {
         E7(&'a str, [A; N]),
     }

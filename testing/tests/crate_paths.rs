@@ -7,7 +7,7 @@ use flat_enum::{flat, into_flat, IntoFlat};
 #[derive(Debug, PartialEq)]
 pub struct Foo(pub u8);
 
-#[announce(crate = ::flat_enum::announce)]
+#[announce(announce = ::flat_enum::announce)]
 #[derive(Debug, PartialEq)]
 pub enum L1 {
     A(crate::Foo),

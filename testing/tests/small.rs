@@ -1,6 +1,6 @@
 use flat_enum::announce::announce;
 use flat_enum::{flat, into_flat};
-#[announce(crate = ::flat_enum::announce, allow_std_prelude = true)]
+#[announce(announce = ::flat_enum::announce, allow_std_prelude = true)]
 pub enum Enum1<A> {
     E1(A),
     E2(),
